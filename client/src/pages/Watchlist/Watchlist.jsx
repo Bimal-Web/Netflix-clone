@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { baseImageUrl, formatDate } from '../../utils';
 import { useDataLayerValue } from '../../context/data.context';
@@ -10,7 +10,7 @@ import './Watchlist.scss';
 import { Search } from '../';
 
 export const Watchlist = ({ searchState, setSearchState }) => {
-    const [{ watchlist }, dispatch] = useDataLayerValue();
+    const [{ watchlist }] = useDataLayerValue();
 
     if (searchState) return <Search setSearchState={setSearchState} />;
 

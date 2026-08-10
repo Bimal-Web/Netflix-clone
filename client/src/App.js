@@ -13,11 +13,11 @@ import { Nav } from './components';
 
 const App = () => {
     const [searchState, setSearchState] = useState(false);
-    const [_, dispatch] = useDataLayerValue();
+    const [, dispatch] = useDataLayerValue();
 
     useEffect(() => {
         dispatch({ type: 'SET_WATCHLIST' });
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     return (
         <Router>

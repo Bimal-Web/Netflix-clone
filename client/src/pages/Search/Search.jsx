@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import axios from '../../axios';
 import { useDataLayerValue } from '../../context/data.context';
 import { searchMedia } from '../../requests';
-import { baseImageUrl } from '../../utils';
 import { useWindowSize } from '../../hooks';
 
 // scss files
@@ -14,7 +12,7 @@ import { MediaCard } from '../../components';
 
 export const Search = ({ setSearchState }) => {
     const [{ search_query }, dispatch] = useDataLayerValue();
-    const [searchQuery, setSearchQuery] = useState('');
+    const [searchQuery, setSearchQuery] = useState(''); // eslint-disable-line no-unused-vars
     const _window = useWindowSize();
 
     useEffect(() => {
@@ -24,20 +22,20 @@ export const Search = ({ setSearchState }) => {
         };
 
         (async () => searchQuery && (await fetchData()))();
-    }, [searchQuery]);
+    }, [searchQuery]); // eslint-disable-line react-hooks/exhaustive-deps
 
     useEffect(() => {
         const captureEsc = (event) => event?.key === 'Escape' && setSearchState(false);
         window.addEventListener('keydown', captureEsc);
 
         return () => window.removeEventListener('keydown', captureEsc);
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     return (
         <div className='searchResults'>
             {_window?.width <= 1024 && (
                 <input
-                    autocomplete='off'
+                    autoComplete='off'
                     value={searchQuery}
                     onChange={(e) => {
                         setSearchQuery(e.target.value);

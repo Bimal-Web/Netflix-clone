@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useTabs } from '../../hooks';
-import { baseImageUrl, formatDate } from '../../utils';
+import { formatDate } from '../../utils';
 import { useDataLayerValue } from '../../context/data.context';
 
 // styles
@@ -10,12 +10,9 @@ import '../../shared/MediaContent.scss';
 import { Episodes, MediaBanner, Tabs, CastMembers, Dropdown } from '../';
 
 export const Tv = ({ tv }) => {
-    const [{ current_season }, dispatch] = useDataLayerValue();
-    let queryValue =
-        tv?.data?.name || tv?.data?.original_name || tv?.data?.title || tv?.data?.original_title;
-    let query = queryValue?.toLowerCase().split(' ').join('+');
+    const [, dispatch] = useDataLayerValue();
 
-    const [media_tabs, setMediaTabs] = useState([
+    const media_tabs = [
         {
             title: 'Episodes',
             component: () => <Episodes show_id={tv?.data?.id} />,
@@ -24,7 +21,7 @@ export const Tv = ({ tv }) => {
             title: 'Cast',
             component: () => <CastMembers />,
         },
-    ]);
+    ];
     const [tabs, current_tab, switch_tab] = useTabs(media_tabs);
     const TabComponent = current_tab?.component;
 
@@ -39,7 +36,7 @@ export const Tv = ({ tv }) => {
 
     useEffect(() => {
         return () => dispatch({ type: 'SET_CURRENT_SEASON', result: 1 });
-    }, []);
+    }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     return (
         <>
@@ -85,11 +82,9 @@ export const Tv = ({ tv }) => {
                         <div className='mediaStats_stat'>
                             <h1>Networks</h1>
                             <p>
-                                {tv?.data?.networks?.map((network) => {
-                                    {
-                                        baseImageUrl('w200', network.logo_path, network?.name);
-                                    }
-                                })}
+                                {tv?.data?.networks?.map((network) => (
+                                    network?.name
+                                )).join(', ')}
                             </p>
                         </div>
                     </div>

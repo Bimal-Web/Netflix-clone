@@ -1,6 +1,5 @@
-import { useTabs, useWindowSize } from '../../hooks';
+import { useTabs } from '../../hooks';
 import { formatDate } from '../../utils';
-import { useDataLayerValue } from '../../context/data.context';
 
 // components
 import { CastMembers, MediaBanner, Tabs } from '../';

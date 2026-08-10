@@ -19,7 +19,7 @@ export const Dropdown = ({ menu = [] }) => {
         const new_selected_value = dropdown_menu?.filter((item) => item?.is_selected)?.[0]?.content;
         if (`Season ${current_season}` !== new_selected_value)
             dispatch({ type: 'SET_CURRENT_SEASON', result: +new_selected_value?.split(' ')?.[1] });
-    }, [dropdown_menu]);
+    }, [dropdown_menu]); // eslint-disable-line react-hooks/exhaustive-deps
 
     return (
         <div

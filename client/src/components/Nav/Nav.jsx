@@ -13,7 +13,7 @@ import NetflixLogo from './NetflixLogo';
 import { HomeIcon, SearchIcon, LibraryIcon } from '../../react icons';
 
 export const Nav = ({ setSearchState }) => {
-    const [_, dispatch] = useDataLayerValue();
+    const [, dispatch] = useDataLayerValue();
     const history = useHistory();
     const _window = useWindowSize();
     const [searchQuery, setSearchQuery] = useState('');
@@ -25,7 +25,7 @@ export const Nav = ({ setSearchState }) => {
         };
 
         fetchData();
-    }, [searchQuery]);
+    }, [searchQuery]); // eslint-disable-line react-hooks/exhaustive-deps
 
     return (
         <div className='nav'>

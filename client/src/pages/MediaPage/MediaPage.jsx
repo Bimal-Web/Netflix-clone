@@ -19,17 +19,18 @@ export const MediaPage = ({ match, searchState, setSearchState }) => {
     const mediaId = match.params.mediaId;
     let constructedUrl = generateMediaUrl(mediaType, mediaId);
 
-    const dispatch_media_actions = (...responses) => {
-        const [cast_response, media_response] = responses;
-        dispatch({
-            type:
-                mediaType === 'movie' ? 'SET_MOVIE' : mediaType === 'tv' ? 'SET_TV' : 'SET_PERSON',
-            result: media_response,
-        });
-        dispatch({ type: 'SET_CAST', result: cast_response });
-    };
 
     useEffect(() => {
+        const dispatch_media_actions = (...responses) => {
+            const [cast_response, media_response] = responses;
+            dispatch({
+                type:
+                    mediaType === 'movie' ? 'SET_MOVIE' : mediaType === 'tv' ? 'SET_TV' : 'SET_PERSON',
+                result: media_response,
+            });
+            dispatch({ type: 'SET_CAST', result: cast_response });
+        };
+
         // 1. Make the request to populate the media
         // 2. Make the request to get the cast/known for) of the media
         // 3. Make another request for episodes, if the media is a TV show
@@ -48,7 +49,8 @@ export const MediaPage = ({ match, searchState, setSearchState }) => {
         });
 
         return () => dispatch_media_actions(null, null);
-    }, [mediaType, mediaId, constructedUrl]);
+    }, [mediaType, mediaId, constructedUrl]); // eslint-disable-line react-hooks/exhaustive-deps
+
 
     return (
         <div className='detailedPage'>

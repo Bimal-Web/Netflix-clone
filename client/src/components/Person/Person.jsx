@@ -23,7 +23,7 @@ export const Person = () => {
         (async () => await fetchData())();
 
         return () => dispatch({ type: 'SET_PERSON_KNOWN_FOR', result: null });
-    }, [person]);
+    }, [person]); // eslint-disable-line react-hooks/exhaustive-deps
 
     return (
         <>

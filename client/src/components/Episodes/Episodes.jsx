@@ -20,7 +20,7 @@ export const Episodes = ({ show_id }) => {
         (async () => await fetch_episodes())();
 
         return () => dispatch({ type: 'SET_SEASON_DETAILS', result: null });
-    }, [current_season]);
+    }, [current_season]); // eslint-disable-line react-hooks/exhaustive-deps
 
     return (
         <div style={{ margin: '2rem 0' }}>

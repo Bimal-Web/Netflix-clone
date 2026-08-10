@@ -38,19 +38,6 @@ const reducer = (state, action) => {
             return { ...state, media_cast: action.result };
 
         case 'SET_WATCHLIST': {
-            const remove_duplicates = (input_array) =>
-                input_array?.reduce(
-                    (acc, cur, index) => {
-                        console.log(`watchlist cur ${index} => `, { acc, cur });
-                        if (!acc?.map[cur?.id])
-                            return {
-                                map: { ...acc?.map, [cur?.id]: 1 },
-                                result: [...acc?.result, cur],
-                            };
-                        else return acc;
-                    },
-                    { map: {}, result: [] }
-                );
             return {
                 ...state,
                 watchlist: JSON.parse(localStorage.getItem('watchlist')),
